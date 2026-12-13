@@ -1,0 +1,43 @@
+<article class="tarjeta">
+  <div class="contenedor-imagen">
+    <img
+      class="imagen-producto"
+      [src]="producto().imagen"
+      [alt]="'Foto de ' + producto().nombre"
+      loading="lazy"
+    />
+    <span class="categoria">{{ producto().categoria }}</span>
+
+    @if (producto().stock === 0) {
+      <div class="capa-agotado"><span>Agotado</span></div>
+    } @else if (producto().stock < 5) {
+      <span class="poco-stock">Solo {{ producto().stock }} disponibles</span>
+    }
+  </div>
+
+  <div class="contenido">
+    <h3 class="nombre">
+      <a [routerLink]="['/producto', producto().id]">{{ producto().nombre }}</a>
+    </h3>
+
+    <div class="precio-stock">
+      <p class="precio">{{ producto().precio | currency: 'USD' }}</p>
+      @if (producto().stock > 0) {
+        <span class="disponible">En stock</span>
+      }
+    </div>
+
+    <button
+      class="boton-agregar"
+      type="button"
+      [disabled]="producto().stock === 0"
+      (click)="agregar.emit(producto())"
+    >
+      Agregar al carrito
+    </button>
+
+    <a [routerLink]="['/producto', producto().id]" class="boton-detalles">
+      Ver detalles
+    </a>
+  </div>
+</article>

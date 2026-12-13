@@ -1,0 +1,68 @@
+<section class="pedido-pagina">
+  <a routerLink="/catalogo" class="volver">← Volver al catálogo</a>
+
+  @if (cargando()) {
+    <p class="estado-carga">Cargando los datos del pedido…</p>
+  } @else if (error() && !pedido()) {
+    <div class="aviso error" role="alert">
+      <h1>No se pudo cargar el pedido</h1>
+      <p>{{ error() }}</p>
+      <a routerLink="/micuenta">Ir a mi cuenta</a>
+    </div>
+  } @else if (pedido(); as p) {
+    <header class="confirmacion">
+      <span class="check" aria-hidden="true">✓</span>
+      <div>
+        <p class="sobrelinea">Compra confirmada</p>
+        <h1>Pedido #{{ p.id }}</h1>
+        <p>Creado el {{ p.fecha | date: 'medium' }}</p>
+      </div>
+      <span class="estado">{{ p.estado }}</span>
+    </header>
+
+    @if (error()) {
+      <p class="aviso" role="status">{{ error() }}</p>
+    }
+
+    <div class="contenido">
+      <section class="detalle tarjeta">
+        <h2>Resumen del pedido</h2>
+        @if (p.detalle?.length) {
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+              </thead>
+              <tbody>
+                @for (linea of p.detalle; track linea.producto_id) {
+                  <tr>
+                    <td>{{ linea.producto }}</td>
+                    <td>{{ linea.cantidad }}</td>
+                    <td>{{ linea.precio_unitario | currency: 'USD' }}</td>
+                    <td>{{ linea.subtotal | currency: 'USD' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p>No hay artículos para mostrar en este pedido.</p>
+        }
+        <p class="total">Total <strong>{{ p.total | currency: 'USD' }}</strong></p>
+      </section>
+
+      <aside class="qr tarjeta">
+        <h2>Comprobante QR</h2>
+        @if (qr(); as q) {
+          <img [src]="q.qr" alt="Código QR del pedido" width="220" height="220" />
+          <p>Presenta este código al retirar tu pedido.</p>
+          <code>{{ q.contenido }}</code>
+        } @else {
+          <p>Generando código QR…</p>
+        }
+      </aside>
+    </div>
+
+    <a routerLink="/catalogo" class="seguir">Seguir comprando</a>
+  }
+</section>

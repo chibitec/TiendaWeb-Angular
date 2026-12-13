@@ -1,0 +1,23 @@
+@if (producto(); as productoActual) {
+  <article>
+    <h1>{{ productoActual.nombre }}</h1>
+    <img
+      [src]="productoActual.imagen"
+      [alt]="'Foto de ' + productoActual.nombre"
+      width="400"
+      height="300"
+    />
+    <p>{{ productoActual.categoria }}</p>
+    <p>{{ productoActual.descripcion }}</p>
+    <p>{{ productoActual.precio | currency: 'USD' }}</p>
+    @if (productoActual.stock > 0) {
+      <p>Unidades disponibles: {{ productoActual.stock }}</p>
+    } @else {
+      <p>Agotado</p>
+    }
+  </article>
+} @else {
+  <h1>Producto no encontrado</h1>
+}
+
+<a routerLink="/catalogo">Volver al catálogo</a>

@@ -1,0 +1,143 @@
+/* ========================================
+   CATÁLOGO - Grid de Productos
+   ======================================== */
+
+:host {
+  display: block;
+  --bg-color: #f9fafb;
+  --text-color: #1a1a1a;
+  --border-color: #e5e7eb;
+}
+
+.pagina {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Título */
+.pagina h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 40px 0;
+  letter-spacing: -0.5px;
+}
+
+/* Grid de Tarjetas */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.error {
+  color: #b91c1c;
+  text-align: center;
+}
+
+/* Botón */
+button {
+  padding: 12px 24px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+button:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Mensaje vacío */
+.pagina p {
+  text-align: center;
+  color: #6b7280;
+  font-size: 16px;
+  padding: 40px 20px;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 1024px) {
+  .pagina {
+    padding: 32px 16px;
+  }
+
+  .grilla {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .pagina h1 {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pagina {
+    padding: 24px 12px;
+  }
+
+  .grilla {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .pagina h1 {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pagina {
+    padding: 16px 8px;
+  }
+
+  .grilla {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .pagina h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+/* Tema oscuro */
+:host.dark-theme {
+  --bg-color: #111827;
+  --text-color: #ffffff;
+  --border-color: #374151;
+}
+
+:host.dark-theme .pagina h1 {
+  color: var(--text-color);
+}
+
+:host.dark-theme .pagina p {
+  color: #9ca3af;
+}

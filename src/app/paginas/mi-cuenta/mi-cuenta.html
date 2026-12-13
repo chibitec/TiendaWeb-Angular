@@ -1,0 +1,12 @@
+<section class="cuenta">
+  <h1>Mi cuenta</h1>
+  @if (perfil(); as p) {
+    <p><b>Nombre:</b> {{ p.nombre }}</p>
+    <p><b>Correo:</b> {{ p.email }}</p>
+    <p><b>Rol:</b> {{ p.rol }}</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <p>Cargando...</p>
+  }
+</section>

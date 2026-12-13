@@ -1,0 +1,20 @@
+<section class="pagina">
+  <h1>Catálogo de productos</h1>
+
+  @if (tienda.cargando()) {
+    <p>Cargando productos...</p>
+  } @else if (tienda.error()) {
+    <p class="error" role="alert">{{ tienda.error() }}</p>
+    <button type="button" (click)="tienda.cargarProductos()">Reintentar</button>
+  } @else {
+  <div class="grilla">
+    @for (p of tienda.productos(); track p.id) {
+      <app-tarjeta-producto [producto]="p" (agregar)="tienda.agregar($event)" />
+    } @empty {
+      <p>Todavía no hay productos.</p>
+    }
+  </div>
+  }
+</section>
+
+<button routerLink="/">Ir a inicio</button>

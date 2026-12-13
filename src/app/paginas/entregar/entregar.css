@@ -1,0 +1,38 @@
+:host { display:block; min-height:calc(100vh - 64px); background:#f8fafc; color:#1f2937; font-family:Arial,Helvetica,sans-serif; }
+.entregar-page { max-width:900px; margin:auto; padding:42px 26px 64px; }
+.page-heading { margin-bottom:25px; }
+.eyebrow { color:#2563eb; font-size:11px; font-weight:800; letter-spacing:.14em; }
+h1 { margin:8px 0; font-size:clamp(30px,4vw,40px); letter-spacing:-.04em; }
+.page-heading p { margin:0; color:#6b7280; }
+.lookup-card,.order-card { margin-bottom:20px; padding:25px; border:1px solid #e5e7eb; border-radius:17px; background:#fff; box-shadow:0 12px 35px #152b1b0a; }
+.lookup-card h2,.order-heading h2 { margin:7px 0 18px; font-size:20px; }
+.lookup-card form label { display:block; margin-bottom:8px; color:#374151; font-size:13px; font-weight:700; }
+.lookup-row { display:flex; gap:10px; }
+.lookup-row input { flex:1; min-width:0; height:44px; box-sizing:border-box; padding:0 13px; border:1px solid #d1d5db; border-radius:9px; font:inherit; }
+.lookup-row input:focus { outline:3px solid #3b82f620; border-color:#3b82f6; }
+.lookup-row button,.deliver-button { min-height:44px; padding:0 17px; border:0; border-radius:9px; background:#2563eb; color:#fff; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.lookup-row button:disabled,.deliver-button:disabled { opacity:.55; cursor:wait; }
+.hint { margin:8px 0 0; color:#6b7280; font-size:12px; }
+.notice { margin:0 0 16px; padding:12px 14px; border-radius:9px; font-size:13px; }
+.failure { border:1px solid #f0d1ce; background:#fff3f1; color:#a23d35; }
+.success { border:1px solid #cce9d6; background:#eff9f2; color:#216b43; }
+.order-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.order-heading h2 { margin-bottom:0; }
+.status { padding:7px 11px; border-radius:20px; background:#f3f4f6; color:#4b5563; font-size:12px; font-weight:700; }
+.status.pendiente { background:#fff7e6; color:#a36513; }
+.status.pagado { background:#eff6ff; color:#2563eb; }
+.status.enviado { background:#f3e8ff; color:#7e22ce; }
+.status.entregado { background:#eff9f2; color:#216b43; }
+.status.cancelado { background:#fff0ef; color:#b3433a; }
+.order-info { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:15px; margin:24px 0; padding:18px 0; border-block:1px solid #edf0f3; }
+.order-info div { display:grid; gap:5px; }
+.order-info dt { color:#6b7280; font-size:11px; }
+.order-info dd { margin:0; color:#1f2937; font-size:13px; font-weight:700; }
+.order-card h3 { margin:0 0 12px; font-size:15px; }
+.items-list { margin-bottom:20px; }
+.item-row { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #edf0f3; font-size:13px; }
+.item-row small { color:#6b7280; }
+.item-row strong { white-space:nowrap; }
+.deliver-button { width:100%; }
+.closed-state { margin:0; padding:13px; border-radius:9px; background:#f3f4f6; color:#4b5563; font-size:13px; }
+@media(max-width:560px) { .entregar-page { padding:28px 14px 42px; } .lookup-card,.order-card { padding:20px 16px; } .lookup-row { flex-direction:column; } .lookup-row button { width:100%; } }

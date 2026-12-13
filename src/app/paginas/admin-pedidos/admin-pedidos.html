@@ -1,0 +1,72 @@
+<main class="pedidos-page">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">PANEL DE CONTROL</span>
+      <h1>Administrar pedidos</h1>
+      <p>Consulta las compras y actualiza su estado.</p>
+    </div>
+    <div class="metric">
+      <span>Ventas no canceladas</span>
+      <strong>{{ vendido() | currency:'USD' }}</strong>
+    </div>
+  </header>
+
+  @if (exito()) { <p class="notice success" role="status">{{ exito() }}</p> }
+  @if (error()) { <p class="notice failure" role="alert">{{ error() }}</p> }
+
+  <section class="orders-card" aria-labelledby="orders-title">
+    <div class="orders-heading">
+      <div>
+        <span class="eyebrow">VENTAS</span>
+        <h2 id="orders-title">Pedidos recibidos</h2>
+      </div>
+      <button type="button" class="refresh" (click)="cargar()" [disabled]="cargando()">
+        {{ cargando() ? 'Actualizando…' : 'Actualizar lista' }}
+      </button>
+    </div>
+
+    <div class="filters" aria-label="Filtrar pedidos por estado">
+      <button type="button" [class.selected]="filtro() === 'todos'" (click)="filtro.set('todos')">
+        Todos <span>{{ pedidos().length }}</span>
+      </button>
+      @for (estado of estados; track estado) {
+        <button type="button" [class.selected]="filtro() === estado" (click)="filtro.set(estado)">
+          {{ estado | titlecase }} <span>{{ conteo()[estado] }}</span>
+        </button>
+      }
+    </div>
+
+    @if (cargando() && pedidos().length === 0) {
+      <div class="empty-state">Cargando pedidos…</div>
+    } @else if (!error() && visibles().length === 0) {
+      <div class="empty-state">No hay pedidos para mostrar.</div>
+    } @else if (visibles().length > 0) {
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Actualizar estado</th></tr>
+          </thead>
+          <tbody>
+            @for (pedido of visibles(); track pedido.id) {
+              <tr>
+                <td class="order-id">#{{ pedido.id }}</td>
+                <td>{{ pedido.cliente }}</td>
+                <td>{{ pedido.fecha | date:'medium' }}</td>
+                <td class="order-total">{{ pedido.total | currency:'USD' }}</td>
+                <td><span class="status" [class]="'status ' + pedido.estado">{{ pedido.estado | titlecase }}</span></td>
+                <td>
+                  <select [value]="pedido.estado" (change)="cambiar(pedido, $any($event.target).value)" [disabled]="actualizandoId() !== null" [attr.aria-label]="'Cambiar estado del pedido ' + pedido.id">
+                    @for (estado of estados; track estado) {
+                      <option [value]="estado">{{ estado | titlecase }}</option>
+                    }
+                  </select>
+                  @if (actualizandoId() === pedido.id) { <span class="saving">Guardando…</span> }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>

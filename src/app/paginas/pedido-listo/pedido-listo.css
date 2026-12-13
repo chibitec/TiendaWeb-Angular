@@ -1,0 +1,38 @@
+:host { display: block; }
+.pedido-pagina { width: min(1100px, calc(100% - 32px)); margin: 40px auto 64px; color: #172033; }
+.volver, .seguir { color: #2563eb; font-weight: 600; text-decoration: none; }
+.volver:hover, .seguir:hover { text-decoration: underline; }
+.confirmacion { display: flex; align-items: center; gap: 18px; margin: 28px 0; padding: 24px; border-radius: 16px; background: #ecfdf5; }
+.check { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 50%; background: #059669; color: #fff; font-size: 28px; }
+.confirmacion h1, .confirmacion p, .tarjeta h2 { margin: 0; }
+.sobrelinea { color: #047857; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.confirmacion h1 { margin: 3px 0; font-size: 28px; }
+.confirmacion div > p:last-child { color: #64748b; }
+.estado { margin-left: auto; padding: 7px 12px; border-radius: 999px; background: #fff; color: #047857; font-weight: 700; text-transform: capitalize; }
+.contenido { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
+.tarjeta { padding: 24px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px #0f172a0a; }
+.tarjeta h2 { margin-bottom: 20px; font-size: 20px; }
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 12px 10px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
+th { color: #64748b; font-size: 13px; }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+.total { display: flex; justify-content: space-between; margin: 20px 0 0; font-size: 18px; }
+.qr { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.qr h2 { justify-self: start; }
+.qr img { display: block; max-width: 100%; height: auto; }
+.qr p { margin: 0; color: #475569; }
+.qr code { max-width: 100%; overflow-wrap: anywhere; color: #64748b; font-size: 12px; }
+.seguir { display: inline-block; margin-top: 24px; }
+.estado-carga { padding: 40px 0; color: #475569; }
+.aviso { padding: 14px 16px; border-radius: 10px; background: #eff6ff; color: #1d4ed8; }
+.aviso.error { background: #fef2f2; color: #b91c1c; }
+.aviso h1 { margin-top: 0; }
+@media (max-width: 720px) {
+  .pedido-pagina { margin-top: 24px; }
+  .confirmacion { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
+  .confirmacion h1 { font-size: 23px; }
+  .estado { margin-left: 66px; }
+  .contenido { grid-template-columns: 1fr; }
+  .tarjeta { padding: 18px; }
+}

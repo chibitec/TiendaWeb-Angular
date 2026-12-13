@@ -1,0 +1,14 @@
+:host { display:block; position:relative; z-index:2; }
+.encabezado { display:flex; min-height:64px; align-items:center; justify-content:space-between; gap:22px; box-sizing:border-box; padding:10px 24px; background:#171717; box-shadow:0 3px 12px #0002; font-family:Arial,Helvetica,sans-serif; }
+.marca { flex:none; color:#60a5fa; font-family:Georgia,serif; font-size:20px; font-weight:700; text-decoration:none; }
+nav { display:flex; align-items:center; justify-content:flex-end; gap:8px; }
+nav a { display:flex; min-height:40px; align-items:center; gap:7px; box-sizing:border-box; padding:0 13px; border-radius:6px; color:#f3f4f6; font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap; }
+nav a:hover { background:#292929; }
+nav a.activo { background:#273449; color:#60a5fa; box-shadow:inset 0 -3px #3b82f6; }
+.usuario { display:flex; align-items:center; gap:14px; color:#f3f4f6; font-size:13px; font-weight:600; white-space:nowrap; }
+.usuario span { color:#d1d5db; }
+.salir { padding:8px 12px; border:1px solid #d1d5db; border-radius:4px; background:#f9fafb; color:#111827; font:inherit; font-size:12px; cursor:pointer; }
+.carrito-link svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.8; }
+.globo { display:inline-grid; min-width:19px; height:19px; place-items:center; padding:0 4px; border-radius:20px; background:#374151; color:#fff; font-size:11px; }
+@media(max-width:760px) { .encabezado { align-items:flex-start; flex-direction:column; gap:8px; padding:12px 18px; } nav { width:100%; justify-content:flex-start; flex-wrap:wrap; } }
+@media(max-width:520px) { nav { gap:2px; } nav a { min-height:36px; padding:0 8px; font-size:12px; } .usuario { gap:8px; font-size:12px; } }

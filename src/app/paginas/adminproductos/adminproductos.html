@@ -1,0 +1,100 @@
+<main class="admin-page">
+  <header class="admin-heading">
+    <div>
+      <span class="eyebrow">PANEL DE CONTROL</span>
+      <h1>Administrar productos</h1>
+      <p>Organiza el inventario de tu tienda en un solo lugar.</p>
+    </div>
+    <div class="inventory-count">
+      <strong>{{ tienda.productos().length }}</strong>
+      <span>productos activos</span>
+    </div>
+  </header>
+
+  @if (exito()) { <p class="notice success" role="status">{{ exito() }}</p> }
+  @if (error()) { <p class="notice failure" role="alert">{{ error() }}</p> }
+
+  <div class="admin-workspace">
+    <section class="editor-card" aria-labelledby="editor-title">
+      <div class="section-heading">
+        <div class="section-icon">{{ editandoId() !== null ? '✎' : '+' }}</div>
+        <div>
+          <h2 id="editor-title">{{ editandoId() !== null ? 'Editar producto' : 'Añadir un producto' }}</h2>
+          <p>{{ editandoId() !== null ? 'Actualiza la información del producto.' : 'Completa los datos para incorporarlo al catálogo.' }}</p>
+        </div>
+      </div>
+
+      <form #productoForm="ngForm" (ngSubmit)="guardar(productoForm)" class="form-admin">
+        <label>Nombre del producto
+          <input name="nombre" [(ngModel)]="nombre" required minlength="3" maxlength="150" placeholder="Ej. Audífonos inalámbricos" autocomplete="off" />
+        </label>
+        <label>Precio <span class="field-hint">(USD)</span>
+          <input name="precio" type="number" [(ngModel)]="precio" required min="0.01" step="0.01" placeholder="0.00" />
+        </label>
+        <label>Unidades disponibles
+          <input name="stock" type="number" [(ngModel)]="stock" required min="0" step="1" placeholder="0" />
+        </label>
+        <label>Categoría
+          <select name="categoriaId" [(ngModel)]="categoriaId" required>
+            <option [ngValue]="null" disabled>Selecciona una categoría</option>
+            @for (categoria of categorias(); track categoria.id) {
+              <option [ngValue]="categoria.id">{{ categoria.nombre }}</option>
+            }
+          </select>
+        </label>
+
+        @if (categorias().length === 0) {
+          <p class="field-hint">No hay categorías disponibles para asignar.</p>
+        }
+
+        <div class="form-actions">
+          <button class="primary-button" type="submit" [disabled]="productoForm.invalid || guardando() || categorias().length === 0">
+            {{ guardando() ? 'Guardando…' : editandoId() !== null ? 'Guardar cambios' : 'Añadir producto' }}
+          </button>
+          @if (editandoId() !== null) {
+            <button class="secondary-button" type="button" (click)="cancelar(productoForm)">Cancelar</button>
+          }
+        </div>
+      </form>
+    </section>
+
+    <section class="products-section" aria-labelledby="products-title">
+      <div class="section-heading list-heading">
+        <div><span class="eyebrow">INVENTARIO</span><h2 id="products-title">Productos de la tienda</h2></div>
+        <button class="refresh-button" type="button" (click)="tienda.cargarProductos()" [disabled]="tienda.cargando()">
+          {{ tienda.cargando() ? 'Cargando…' : 'Actualizar lista' }}
+        </button>
+      </div>
+
+      @if (tienda.cargando() && tienda.productos().length === 0) {
+        <div class="empty-state">Cargando productos…</div>
+      } @else if (tienda.error()) {
+        <div class="empty-state" role="alert">{{ tienda.error() }}</div>
+      } @else if (tienda.productos().length === 0) {
+        <div class="empty-state"><strong>Aún no hay productos</strong><span>Cuando añadas uno, aparecerá aquí.</span></div>
+      } @else {
+        <div class="table-scroll">
+          <table class="tabla-admin">
+            <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Categoría</th><th class="actions-column">Acciones</th></tr></thead>
+            <tbody>
+              @for (producto of tienda.productos(); track producto.id) {
+                <tr [class.editando]="producto.id === editandoId()">
+                  <td><span class="product-name">{{ producto.nombre }}</span><span class="product-id">ID #{{ producto.id }}</span></td>
+                  <td class="price-cell">{{ producto.precio | currency:'USD' }}</td>
+                  <td><span class="stock-pill" [class.low-stock]="producto.stock < 5">{{ producto.stock }} unidades</span></td>
+                  <td>{{ producto.categoria }}</td>
+                  <td class="row-actions">
+                    <button class="edit-button" type="button" (click)="editar(producto)">Editar</button>
+                    <button class="delete-button" type="button" (click)="eliminar(producto)" [disabled]="eliminandoId() === producto.id">
+                      {{ eliminandoId() === producto.id ? 'Desactivando…' : 'Desactivar' }}
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  </div>
+</main>

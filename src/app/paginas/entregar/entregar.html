@@ -1,0 +1,71 @@
+<main class="entregar-page">
+  <header class="page-heading">
+    <span class="eyebrow">PANEL DE ADMINISTRACIÓN</span>
+    <h1>Entregar pedido</h1>
+    <p>Busca el pedido con el código o la dirección incluida en su QR.</p>
+  </header>
+
+  <section class="lookup-card" aria-labelledby="lookup-title">
+    <h2 id="lookup-title">Verificar código QR</h2>
+    <form (ngSubmit)="buscar()">
+      <label for="codigo-qr">Código o URL del QR</label>
+      <div class="lookup-row">
+        <input
+          id="codigo-qr"
+          name="codigo"
+          type="text"
+          [(ngModel)]="texto"
+          placeholder="Pega aquí el contenido del QR"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" [disabled]="buscando()">
+          {{ buscando() ? 'Buscando…' : 'Buscar pedido' }}
+        </button>
+      </div>
+      <p class="hint">También puedes pegar la URL completa que abre al escanear el código.</p>
+    </form>
+  </section>
+
+  @if (error()) { <p class="notice failure" role="alert">{{ error() }}</p> }
+  @if (exito()) { <p class="notice success" role="status">{{ exito() }}</p> }
+
+  @if (pedido(); as p) {
+    <section class="order-card" aria-labelledby="order-title">
+      <div class="order-heading">
+        <div>
+          <span class="eyebrow">PEDIDO VERIFICADO</span>
+          <h2 id="order-title">Pedido #{{ p.id }}</h2>
+        </div>
+        <span class="status" [class]="'status ' + p.estado">{{ p.estado | titlecase }}</span>
+      </div>
+
+      <dl class="order-info">
+        <div><dt>Cliente</dt><dd>{{ p.cliente }}</dd></div>
+        <div><dt>Fecha</dt><dd>{{ p.fecha | date:'medium' }}</dd></div>
+        <div><dt>Total</dt><dd>{{ p.total | currency:'USD' }}</dd></div>
+        @if (p.entregado_en) {
+          <div><dt>Entregado</dt><dd>{{ p.entregado_en | date:'medium' }}</dd></div>
+        }
+      </dl>
+
+      <h3>Productos</h3>
+      <div class="items-list">
+        @for (item of p.detalle; track item.producto_id) {
+          <div class="item-row">
+            <span>{{ item.producto }} <small>× {{ item.cantidad }}</small></span>
+            <strong>{{ item.subtotal | currency:'USD' }}</strong>
+          </div>
+        }
+      </div>
+
+      @if (puedeEntregar(p)) {
+        <button class="deliver-button" type="button" (click)="entregar()" [disabled]="entregando()">
+          {{ entregando() ? 'Registrando entrega…' : 'Marcar como entregado' }}
+        </button>
+      } @else {
+        <p class="closed-state">Este pedido ya no se puede entregar porque su estado es “{{ p.estado }}”.</p>
+      }
+    </section>
+  }
+</main>

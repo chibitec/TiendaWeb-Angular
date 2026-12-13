@@ -1,0 +1,24 @@
+<header class="encabezado">
+  <a routerLink="/" class="marca">Mi Tienda</a>
+  <nav aria-label="Navegación principal">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
+    <a routerLink="/micuenta" routerLinkActive="activo">Mi Cuenta</a>
+    <a routerLink="/pagos" routerLinkActive="activo">Pagos</a>
+    @if (auth.esAdmin()) {
+      <a routerLink="/adminproductos" routerLinkActive="activo">Admin Productos</a>
+      <a routerLink="/adminpedidos" routerLinkActive="activo">Admin Pedidos</a>
+      <a routerLink="/entregar" routerLinkActive="activo">Entregar</a>
+    }
+    @if (auth.token()) {
+      <span class="usuario">Hola, {{ auth.nombre() }} <span>Rol: {{ auth.rol() }}</span></span>
+      <button type="button" class="salir" (click)="salir()">Salir</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="activo">Ingresar</a>
+    }
+    <a routerLink="/carrito" routerLinkActive="activo" class="carrito-link" aria-label="Carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg>
+      Carrito <span class="globo">{{ tienda.cantidad() }}</span>
+    </a>
+  </nav>
+</header>

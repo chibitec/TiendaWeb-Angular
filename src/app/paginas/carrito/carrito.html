@@ -1,0 +1,48 @@
+<section class="carrito">
+  <h1>Tu carrito</h1>
+
+  @if (tienda.items().length === 0) {
+    <div class="vacio">
+      <p>Tu carrito está vacío.</p>
+      <a routerLink="/catalogo" class="btn">Ir al catálogo</a>
+    </div>
+  } @else {
+    <table class="tabla">
+      <thead>
+        <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (i of tienda.items(); track i.producto.id) {
+          <tr>
+            <td>{{ i.producto.nombre }}</td>
+            <td>{{ i.producto.precio | currency: 'USD' }}</td>
+            <td class="cantidad">
+              <button type="button" (click)="tienda.cambiar(i.producto.id, -1)">−</button>
+              <span>{{ i.cantidad }}</span>
+              <button type="button" (click)="tienda.cambiar(i.producto.id, 1)"
+                      [disabled]="i.cantidad >= i.producto.stock">+</button>
+            </td>
+            <td>{{ i.cantidad * i.producto.precio | currency: 'USD' }}</td>
+            <td><button type="button" class="quitar" (click)="tienda.quitar(i.producto.id)">Quitar</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="resumen">
+      <p>{{ tienda.cantidad() }} productos · Total <b>{{ tienda.total() | currency: 'USD' }}</b></p>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      @if (auth.token()) {
+        <button type="button" class="btn" (click)="confirmar()" [disabled]="enviando()">
+          {{ enviando() ? 'Enviando…' : 'Confirmar pedido' }}
+        </button>
+      } @else {
+        <a routerLink="/login" class="btn">Ingresa para confirmar tu pedido</a>
+      }
+    </div>
+  }
+</section>
